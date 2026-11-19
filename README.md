@@ -7,7 +7,7 @@ This repository is machine-specific. It can be used as a reference, but it is no
 ## Highlights
 
 - NixOS and Home Manager evaluated together from one flake
-- Lanzaboote Secure Boot and USB-key LUKS unlock on the XanMod kernel
+- Lanzaboote Secure Boot on the XanMod kernel, with the root LUKS header on a USB drive and YubiKey FIDO2 unlock
 - zram swap (zstd, 16 GiB cap) with kernel reclaim tuned for compressed swap, no disk swap
 - GNOME on Wayland with GDM, PipeWire, AMD graphics, ROCm, Bluetooth, and OpenRGB
 - Fish, Starship, Ptyxis, tmux, Neovim, VS Code, Zed, Kubernetes, Terraform, and Ansible tooling
@@ -43,7 +43,7 @@ The system runs GNOME on Wayland; X11 is disabled and GDM is the display manager
 
 The user side lives in `marcelo/modules/gnome.nix`, which installs the shell extensions and GNOME utilities and imports `marcelo/modules/dconf.nix`. That file declares the desktop state itself — enabled extensions, dock favorites, fonts, theme, input sources, keybindings, night light, Nautilus defaults, and the Ptyxis profile. Settings changed through the GNOME UI are overwritten on the next switch unless they are also written there.
 
-Ptyxis is the terminal and starts Fish through a custom command. Fonts are Apple SF Pro/SF Mono/New York and JetBrainsMono Nerd Font. The Night Theme Switcher extension flips the GNOME color scheme between light and dark at sunrise and sunset, and the `gnome-theme-follower` user service (`marcelo/modules/theme-follower.nix`) matches the Qogir GTK, icon, and cursor variants and the Ptyxis palette (Catppuccin Mocha or Latte) to it. Those settings are therefore left out of dconf and the `gtk` module on purpose.
+Ptyxis is the terminal and starts Fish through a custom command. Fonts are Adwaita Sans/Mono for the interface and JetBrainsMono Nerd Font for terminals and editors. The Night Theme Switcher extension flips the GNOME color scheme between light and dark at sunrise and sunset, and the `gnome-theme-follower` user service (`marcelo/modules/theme-follower.nix`) matches the Qogir GTK, icon, and cursor variants and the Ptyxis palette (Catppuccin Mocha or Latte) to it. Those settings are therefore left out of dconf and the `gtk` module on purpose.
 
 ## Local packages
 
@@ -90,7 +90,7 @@ The Fish function `nrs` automates the update, lock-file commit, build, diff, and
 
 ## Containers and monitoring
 
-Arion uses Docker to run `traefik`, `portainer`, and `grafana`. The projects share the `proxy` network, and Traefik routes services under `*-sc.alvesm.dev`.
+Arion uses Docker to run `traefik`, `portainer`, and `grafana`. The projects share the `proxy` network, and Traefik routes services under `*-sc.alvesm.dev`, restricted to the LAN by an IP allowlist. It also fronts the OpenClaw gateway, a user service on the host (`marcelo/modules/openclaw.nix`).
 
 Prometheus, node-exporter, and the libvirt exporter run directly on the host. Grafana reaches Prometheus through `host.docker.internal`; its datasource (with a pinned UID) and the libvirt dashboard are provisioned from `nixos/modules/arion/grafana/provisioning/` with UI edits disabled.
 
@@ -108,6 +108,7 @@ The age key is expected at `/home/marcelo/.config/sops/age/keys.txt`. Never comm
 
 ## Machine notes
 
+- [Root LUKS unlock and recovery](docs/luks-fido2-usb.md)
 - [Secure Boot setup](docs/secure-boot-setup.md)
 - [Ryzen 5700X and X570 BIOS tuning](docs/bios-tuning-ryzen-5700x-x570.md)
 
