@@ -37,13 +37,13 @@ in
 
       traefik.settings = {
         imports = [ ./traefik/traefik.nix ];
-        _module.args.traefikEnvFile = config.sops.templates."traefik-cloudflare.env".path;
+        _module.args.traefikEnvFile = config.sops.secrets.cloudflare_api_token.path;
         _module.args.traefikConfigDir = traefikConfigDir;
       };
 
       grafana.settings = {
         imports = [ ./grafana/grafana.nix ];
-        _module.args.grafanaPasswordEnvFile = config.sops.templates."grafana-admin-password.env".path;
+        _module.args.grafanaPasswordEnvFile = config.sops.secrets.grafana_admin_password.path;
         _module.args.grafanaProvisioningDir = grafanaProvisioningDir;
       };
     };
