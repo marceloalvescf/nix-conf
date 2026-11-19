@@ -90,7 +90,6 @@ in
       eza
       fastfetch
       gh
-      git
       htop
       jq
       libxslt
@@ -106,7 +105,6 @@ in
       ssh-to-age
       telegram-desktop
       terraform
-      virt-manager
       vlc
       wget
       wl-clipboard

@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixos-hardware.url = "github:nixos/nixos-hardware";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -37,7 +36,6 @@
       nixpkgs,
       home-manager,
       sops-nix,
-      llm-agents,
       ...
     }:
     {
