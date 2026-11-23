@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   lib,
   osConfig,
   pkgs,
@@ -19,10 +18,6 @@ let
   wallpaperImage = file: {
     source = config.lib.file.mkOutOfStoreSymlink "${wallpapers}/${file}";
   };
-
-  # home-manager uses useGlobalPkgs, so there's no per-user overlay to hook
-  # the flake input into; apply its overlay function locally instead.
-  appgrid = (inputs.appgrid.overlays.default pkgs pkgs).appgrid;
 
   # Upstream's dark look-and-feel names a cursor theme that does not exist (the
   # icon pack ships Qogir-Dark), and both pick Kvantum, whose dark-variant
@@ -167,39 +162,12 @@ in
 
     panels = [
       {
-        location = "top";
-        height = 38;
-        floating = false;
-        hiding = "none";
-        opacity = "adaptive";
+        location = "bottom";
         widgets = [
-          "com.github.dualitykyle.desktopindicator"
-          "org.kde.plasma.panelspacer"
-          {
-            digitalClock = {
-              date = {
-                enable = true;
-                format.custom = "MMM d";
-                position = "besideTime";
-              };
-              time = {
-                format = "12h";
-                showSeconds = "never";
-              };
-              # Matches the weather widget's 15 px text: the clock converts
-              # points with the screen's ~88 DPI (3840 px / 1.75 over 632 mm).
-              # weight defaults to Qt 5's 50, which Qt 6 renders as thin.
-              font = {
-                family = "SF Pro Text";
-                size = 11;
-                weight = 400;
-              };
-            };
-          }
           {
             name = "weather.widget.plus";
             config = {
-              Appearance.widgetFontSize = 13;
+              Appearance.widgetFontSize = 15;
               Location = {
                 firstRun = false;
                 places = builtins.toJSON [
@@ -219,6 +187,42 @@ in
             };
           }
           "org.kde.plasma.panelspacer"
+          {
+            name = "AndromedaLauncher";
+            config.General = {
+              enableGlow = true;
+              floating = true;
+              glowColor = 1;
+              launcherPosition = 1;
+              useSystemFontSettings = true;
+            };
+          }
+          {
+            iconTasks = {
+              launchers = [
+                "applications:org.kde.dolphin.desktop"
+                "applications:org.kde.kate.desktop"
+                "applications:virt-manager.desktop"
+                "applications:chromium-browser.desktop"
+                "applications:firefox.desktop"
+                "applications:com.anthropic.Claude.desktop"
+                "applications:code.desktop"
+                "applications:dev.zed.Zed.desktop"
+                "applications:lens-desktop.desktop"
+                "applications:kitty.desktop"
+                "applications:org.telegram.desktop.desktop"
+                "applications:spotify.desktop"
+                "applications:steam.desktop"
+              ];
+              behavior.showTasks = {
+                onlyInCurrentDesktop = false;
+                onlyInCurrentActivity = false;
+              };
+              appearance.fill = false;
+            };
+          }
+          "org.kde.plasma.panelspacer"
+          "org.kde.plasma.marginsseparator"
           {
             name = "org.kde.plasma.resources-monitor";
             config.General.graphs = builtins.toJSON [
@@ -346,78 +350,7 @@ in
               ];
             };
           }
-          {
-            name = "org.kde.plasma.shutdownorswitch";
-            config.General = {
-              showLockScreen = true;
-              showLogOut = true;
-              showSuspend = true;
-              showRestart = true;
-              showShutdown = true;
-              showHibernate = false;
-              showSuspendThenHibernate = false;
-              showNewSession = false;
-              showUsers = false;
-              showName = false;
-            };
-          }
-        ];
-      }
-      {
-        location = "bottom";
-        alignment = "center";
-        lengthMode = "fit";
-        floating = true;
-        hiding = "dodgewindows";
-        opacity = "translucent";
-        height = 56;
-        widgets = [
-          # Centered AppGrid launcher. Both AppGrid plasmoids declare
-          # X-Plasma-Provides: org.kde.plasma.launchermenu, so KWin's
-          # Meta-only modifier shortcut opens this without extra config.
-          "dev.xarbit.appgrid"
-          "org.kde.plasma.marginsseparator"
-          {
-            iconTasks = {
-              launchers = [
-                "applications:org.kde.dolphin.desktop"
-                "applications:org.kde.kate.desktop"
-                "applications:virt-manager.desktop"
-                "applications:chromium-browser.desktop"
-                "applications:firefox.desktop"
-                "applications:com.anthropic.Claude.desktop"
-                "applications:code.desktop"
-                "applications:dev.zed.Zed.desktop"
-                "applications:lens-desktop.desktop"
-                "applications:kitty.desktop"
-                "applications:org.telegram.desktop.desktop"
-                "applications:spotify.desktop"
-                "applications:steam.desktop"
-              ];
-              appearance = {
-                showTooltips = true;
-                highlightWindows = true;
-                indicateAudioStreams = true;
-                iconSpacing = "medium";
-                fill = false;
-              };
-              behavior = {
-                grouping = {
-                  method = "byProgramName";
-                  clickAction = "showPresentWindowsEffect";
-                };
-                sortingMethod = "manually";
-                minimizeActiveTaskOnClick = true;
-                # Badges and urgent windows must not pull the dodging dock
-                # up over the active window.
-                unhideOnAttentionNeeded = false;
-                showTasks = {
-                  onlyInCurrentDesktop = false;
-                  onlyInCurrentActivity = false;
-                };
-              };
-            };
-          }
+          "org.kde.plasma.digitalclock"
         ];
       }
     ];
@@ -476,10 +409,8 @@ in
     qogir-kde
     pkgs.qogir-icon-theme
     pkgs.qogir-theme
-    appgrid
-    (pkgs.callPackage ../../pkgs/plasmoids/minimal-desktop-indicator.nix { })
+    (pkgs.callPackage ../../pkgs/plasmoids/andromeda-launcher.nix { })
     (pkgs.callPackage ../../pkgs/plasmoids/resources-monitor.nix { })
-    (pkgs.callPackage ../../pkgs/plasmoids/shutdown-or-switch.nix { })
     (pkgs.callPackage ../../pkgs/plasmoids/weather-widget-plus.nix { })
     (pkgs.callPackage ../../pkgs/sensorfaces/piechart-small.nix { })
   ];
