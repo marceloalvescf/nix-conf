@@ -38,6 +38,11 @@
       url = "github:Lyndeno/apple-fonts.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -48,6 +53,7 @@
       home-manager,
       plasma-manager,
       sops-nix,
+      bootvine,
       ...
     }:
     {
@@ -56,6 +62,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./nixos/configuration.nix
+            bootvine.nixosModules.default
             arion.nixosModules.arion
             lanzaboote.nixosModules.lanzaboote
             sops-nix.nixosModules.sops
