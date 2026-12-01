@@ -27,6 +27,11 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
+
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -36,6 +41,7 @@
       nixpkgs,
       home-manager,
       sops-nix,
+      bootvine,
       ...
     }:
     {
@@ -44,6 +50,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./nixos/configuration.nix
+            bootvine.nixosModules.default
             arion.nixosModules.arion
             lanzaboote.nixosModules.lanzaboote
             sops-nix.nixosModules.sops

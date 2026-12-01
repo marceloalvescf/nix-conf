@@ -1,6 +1,8 @@
 { pkgs, lib, ... }:
 
 {
+  services.bootvine.enable = true;
+
   boot = {
     kernelParams = [ "quiet" ];
 
