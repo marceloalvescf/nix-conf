@@ -54,33 +54,6 @@ in
       wallpaperBackground.blur = true;
     };
 
-    fonts = {
-      fixedWidth = {
-        family = "SF Mono";
-        pointSize = 10;
-      };
-      general = {
-        family = "SF Pro Text";
-        pointSize = 10;
-      };
-      menu = {
-        family = "SF Pro Text";
-        pointSize = 10;
-      };
-      small = {
-        family = "SF Pro Text";
-        pointSize = 8;
-      };
-      toolbar = {
-        family = "SF Pro Text";
-        pointSize = 10;
-      };
-      windowTitle = {
-        family = "SF Pro Display";
-        pointSize = 10;
-      };
-    };
-
     hotkeys.commands."launch-kitty" = {
       name = "Launch Kitty";
       key = "Meta+Alt+K";

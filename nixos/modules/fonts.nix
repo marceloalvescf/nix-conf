@@ -1,20 +1,15 @@
 {
-  inputs,
   pkgs,
   ...
 }:
 
 let
   nf = pkgs.nerd-fonts;
-  apple = inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system};
 in
 
 {
   # Install fonts system-wide
   fonts.packages = with pkgs; [
-    apple.sf-pro
-    apple.sf-mono
-    apple.ny
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
@@ -34,12 +29,8 @@ in
     enableDefaultPackages = true;
     fontconfig = {
       enable = true;
-      defaultFonts = {
-        serif = [ "New York" ];
-        sansSerif = [ "SF Pro Text" ];
-        monospace = [ "SF Mono" ];
-        emoji = [ "Noto Color Emoji" ];
-      };
+      # The Plasma module supplies serif, sans-serif and monospace (Noto, Hack).
+      defaultFonts.emoji = [ "Noto Color Emoji" ];
     };
   };
 }

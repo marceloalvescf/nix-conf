@@ -41,7 +41,7 @@ This repository is machine-specific. It can be used as a reference, but it is no
 
 The system runs Plasma 6 on Wayland; X11 and SDDM are disabled. greetd starts `tuigreet --cmd startplasma-wayland` in `nixos/modules/plasma.nix`, and `pam_kwallet5` runs with `force_run` so the VT login still unlocks KWallet.
 
-User settings are declared with Plasma Manager in `marcelo/modules/plasma.nix`: the Qogir global themes, switched automatically between light and dark at Night Light's sunrise and sunset (colours, Qogir icons and cursors, Plasma theme, window decoration), Apple SF fonts, input devices, night light, power management, the screen locker, 3 virtual desktops, and the bottom panel. The panel holds Weather Widget Plus on the left; the Andromeda Launcher (opened by Meta or by clicking it) and the pinned icons-only task manager in the centre; and the Resources Monitor, a System Monitor pie chart for root filesystem usage (sensor ID derived from `fileSystems."/"`), the system tray, and the clock on the right. The top-left screen corner opens Overview.
+User settings are declared with Plasma Manager in `marcelo/modules/plasma.nix`: the Qogir global themes, switched automatically between light and dark at Night Light's sunrise and sunset (colours, Qogir icons and cursors, Plasma theme, window decoration), input devices, night light, power management, the screen locker, 3 virtual desktops, and the bottom panel. The panel holds Weather Widget Plus on the left; the Andromeda Launcher (opened by Meta or by clicking it) and the pinned icons-only task manager in the centre; and the Resources Monitor, a System Monitor pie chart for root filesystem usage (sensor ID derived from `fileSystems."/"`), the system tray, and the clock on the right. The top-left screen corner opens Overview.
 
 GTK settings are left to Plasma's GTK sync, which follows the active global theme; only the GTK theme name (`Qogir-Light`, whose dark variant is `Qogir-Dark`) is set, once, by a Plasma Manager startup script.
 
@@ -52,7 +52,7 @@ Panels, themes, and the wallpaper are applied by the Plasma Manager autostart sc
 qdbus org.kde.KWin /KWin reconfigure
 ```
 
-Restart the shell with `systemctl --user restart plasma-plasmashell` when a new widget or sensor face was installed. Input devices and fonts in already open applications still need a new login.
+Restart the shell with `systemctl --user restart plasma-plasmashell` when a new widget or sensor face was installed. Input devices in already open applications still need a new login.
 
 ## Local packages
 
