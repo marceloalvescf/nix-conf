@@ -32,7 +32,6 @@ with lib.hm.gvariant;
         "org.gnome.Ptyxis.desktop"
         "org.telegram.desktop.desktop"
         "spotify.desktop"
-        "steam.desktop"
       ];
     };
 
