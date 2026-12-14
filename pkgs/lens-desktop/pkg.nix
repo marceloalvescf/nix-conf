@@ -2,11 +2,12 @@
 
 let
   pname = "lens-desktop";
-  version = "2026.10.121159";
+  # hash.json is written by update.py, which the `nrs` fish function runs.
+  inherit (pkgs.lib.importJSON ./hash.json) version hash;
 
   src = pkgs.fetchurl {
     url = "https://api.k8slens.dev/binaries/Lens-${version}-latest.x86_64.AppImage";
-    sha256 = "sha256-1+sElJJskENzt/Xp5g8XosGexhT4UHmpIaXaJGWvCls=";
+    inherit hash;
   };
 
   meta = {
