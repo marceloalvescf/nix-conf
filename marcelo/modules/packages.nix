@@ -24,6 +24,10 @@ let
 
 in
 {
+  xdg.configFile."herdr-core/config.toml".text = ''
+    shell = ["${pkgs.fish}/bin/fish"]
+  '';
+
   # The Electron app reports "com.anthropic.Claude" as its Wayland app_id /
   # X11 WM_CLASS, while upstream installs claude-desktop.desktop declaring
   # StartupWMClass=claude-desktop. GNOME matches windows to entries by desktop
