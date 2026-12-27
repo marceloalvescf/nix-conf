@@ -31,6 +31,13 @@
             version = "0.2.5";
             sha256 = "sha256-y5LljxK8V9Fir9EoG8g9N735gISrlMg3czN21qF/KjI=";
           }
+          {
+            name = "chatgpt";
+            publisher = "openai";
+            version = "26.51218.51550";
+            arch = "linux-x64";
+            sha256 = "sha256-+hbHba5/of0pil0WQdGR2Cm4zptUpJh/8A9sR7o5vbs=";
+          }
         ];
       userSettings = {
         "editor.fontFamily" = "JetBrainsMono Nerd Font Mono";

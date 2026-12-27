@@ -16,6 +16,12 @@ let
   # (XDG_DATA_HOME wins over the profile), and survives upstream repackaging.
   claude-desktop = llmAgents.claude-desktop;
 
+  # Upstream wraps the CLI with --set AGENT_BROWSER_EXECUTABLE_PATH pointing at
+  # the Chromium from llm-agents' own nixpkgs pin, which lags stable (it warns
+  # about missing CVE fixes) and duplicates ours; the --executable-path flag
+  # does not override that. Build against our nixpkgs Chromium instead.
+  agent-browser = llmAgents.agent-browser.override { inherit (pkgs) chromium; };
+
 in
 {
   # The Electron app reports "com.anthropic.Claude" as its Wayland app_id /
@@ -74,6 +80,11 @@ in
     };
   };
 
+  # agent-browser's discovery skill for Claude Code, taken from the package so
+  # it always matches the installed CLI (it defers to `agent-browser skills get`).
+  home.file.".claude/skills/agent-browser".source =
+    "${agent-browser}/share/agent-browser/skills/agent-browser";
+
   home.packages =
     with pkgs;
     [
@@ -112,6 +123,7 @@ in
     ++ [
       # AI related packages from llm-agents overlay
       claude-desktop
+      agent-browser
       llmAgents.codex
       llmAgents.herdr-app
     ];
