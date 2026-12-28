@@ -47,21 +47,6 @@
         play_sound_when_agent_done = "when_hidden";
       };
 
-      agent_servers = {
-        claude-acp = {
-          type = "registry";
-          default_mode = "auto";
-          default_config_options = {
-            model = "opus";
-            effort = "high";
-          };
-          favorite_config_option_values.model = [
-            "opus"
-            "sonnet"
-          ];
-        };
-      };
-
       auto_indent = "none";
 
       theme = {

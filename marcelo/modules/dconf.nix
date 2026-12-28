@@ -25,7 +25,6 @@ with lib.hm.gvariant;
         "virt-manager.desktop"
         "chromium-browser.desktop"
         "firefox.desktop"
-        "com.anthropic.Claude.desktop"
         "code.desktop"
         "dev.zed.Zed.desktop"
         "lens-desktop.desktop"

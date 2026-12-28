@@ -52,7 +52,7 @@ Ptyxis is the terminal and starts Fish through a custom command. Fonts are Adwai
 - `lens-desktop` — wraps the upstream AppImage
 - `spotify-xwayland` — forces the XWayland launch path
 
-They are imported directly in `marcelo/home.nix`. Claude Desktop comes from the `llm-agents` flake input, and `marcelo/modules/packages.nix` supplies the desktop entry with window-matching, GPU, and icon fixes. The Spotify wrapper retains the XWayland launch behavior.
+They are imported directly in `marcelo/home.nix`. The Spotify wrapper retains the XWayland launch behavior.
 
 ## Common operations
 
