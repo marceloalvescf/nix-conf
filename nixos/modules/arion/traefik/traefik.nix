@@ -6,7 +6,7 @@
   services = {
     traefik = {
       service = {
-        image = "traefik:v3.7.17";
+        image = "traefik:v3.8.3";
         container_name = "traefik";
         restart = "unless-stopped";
         environment = {

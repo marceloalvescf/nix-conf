@@ -2,6 +2,9 @@ global:
   sendAnonymousUsage: false
   aliasHeadersStrategy: delete
 
+core:
+  strictHTTPServersTransport: true
+
 api:
   dashboard: true
   insecure: false

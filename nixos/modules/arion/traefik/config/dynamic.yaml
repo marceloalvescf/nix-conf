@@ -37,6 +37,11 @@ http:
         permanent: false
 
 tls:
+  options:
+    default:
+      minVersion: VersionTLS13
+      curvePreferences:
+        - X25519MLKEM768
   stores:
     default:
       # Routers here and in the Docker labels ask for TLS without naming a
